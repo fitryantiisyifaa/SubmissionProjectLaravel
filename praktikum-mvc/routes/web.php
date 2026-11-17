@@ -80,3 +80,23 @@ use App\Http\Controllers\MahasiswaController;
 Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasiswa.daftar');
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'show'])->name('mahasiswa.show');
 Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.profil');
+
+//routes jurusan
+
+
+use App\Http\Controllers\JurusanController;
+Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index');
+Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurusan.create');
+Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
+
+
+use App\Http\Controllers\MataKuliahController;
+
+// Route untuk menampilkan daftar mata kuliah
+Route::get('/matakuliah', [MataKuliahController::class, 'index'])->name('matakuliah.index');
+// Route untuk menampilkan form tambah data
+Route::get('/matakuliah/create', [MataKuliahController::class, 'create'])->name('matakuliah.create');
+// Route untuk memproses penyimpanan data
+Route::post('/matakuliah', [MataKuliahController::class, 'store'])->name('matakuliah.store');
+// Route untuk menampilkan detail mata kuliah berdasarkan ID
+Route::get('/matakuliah/{id}', [MataKuliahController::class, 'show'])->name('matakuliah.show');
