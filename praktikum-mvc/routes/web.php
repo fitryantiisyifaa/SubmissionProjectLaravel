@@ -89,6 +89,15 @@ Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index
 Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurusan.create');
 Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
 
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
+
 
 use App\Http\Controllers\MataKuliahController;
 
@@ -100,3 +109,10 @@ Route::get('/matakuliah/create', [MataKuliahController::class, 'create'])->name(
 Route::post('/matakuliah', [MataKuliahController::class, 'store'])->name('matakuliah.store');
 // Route untuk menampilkan detail mata kuliah berdasarkan ID
 Route::get('/matakuliah/{id}', [MataKuliahController::class, 'show'])->name('matakuliah.show');
+
+use App\Http\Controllers\BeritaController;
+
+Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
+Route::get('/berita/create', [BeritaController::class, 'create'])->name('berita.create');
+Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
+
