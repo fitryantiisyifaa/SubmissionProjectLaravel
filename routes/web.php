@@ -116,3 +116,14 @@ Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
 Route::get('/berita/create', [BeritaController::class, 'create'])->name('berita.create');
 Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
 
+use App\Http\Controllers\PeminjamanController;
+
+Route::get('/', fn () => redirect('/inner'));
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});

@@ -102,7 +102,7 @@
                     <option value="Terakreditasi" {{ old('akreditasi', $jurusan->akreditasi) == 'Terakreditasi' ? 'selected' : '' }}>Terakreditasi</option>
                 </select>
 
-                @error('akreditasi')
+                @error('akreditasi')=
                     <p class="error">{{ $message }}</p>
                 @enderror
             </div>

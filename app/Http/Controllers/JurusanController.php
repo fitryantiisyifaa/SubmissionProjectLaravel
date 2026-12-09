@@ -52,7 +52,7 @@ class JurusanController extends Controller
         $jurusan = Jurusan::findOrFail($id);
 
         $request->validate([
-            'kode' => 'required|string|max:20|unique:jurusans,kode,' . $id,
+            'kode' => 'required|string|max:10|unique:jurusans,kode,' . $id,
             'nama' => 'required|string|max:100',
             'jenjang' => 'required|in:S1,S2,S3',
             'akreditasi' => 'required|in:Unggul,Terakreditasi',

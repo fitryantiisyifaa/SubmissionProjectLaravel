@@ -6,26 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     
-    public function up(): void
-    {
-        Schema::create('jurusans', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }*/
 
-    /*public function up(): void
-    {
-        Schema::create('jurusans', function (Blueprint $table) {
-            $table->id();
-            $table->string('kode', 5)->unique();
-            $table->string('nama', 100);
-            $table->timestamps();
-        });
-    }*/
     public function up(): void
     {
         Schema::create('jurusans', function (Blueprint $table) {
@@ -33,12 +14,9 @@ return new class extends Migration
             $table->string('kode', 5)->unique();
             $table->string('nama', 100);
             $table->timestamps();
-        }); // <-- Pastikan penutup kurung kurawalnya di paling bawah setelah semua kolom!
+        }); 
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('jurusans');
